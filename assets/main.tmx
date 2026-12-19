@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="50" height="40" tilewidth="16" tileheight="16" infinite="0" nextlayerid="2" nextobjectid="1">
- <tileset firstgid="1" source="dirt.tsx"/>
- <layer id="1" name="Tile Layer 1" width="50" height="40">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="50" height="40" tilewidth="16" tileheight="16" infinite="0" nextlayerid="3" nextobjectid="2">
+ <tileset firstgid="1" source="main-tiles.tsx"/>
+ <tileset firstgid="1025" source="player.tsx"/>
+ <layer id="1" name="ground" width="50" height="40">
   <data encoding="base64" compression="zlib">
-   eJztz8EJADAIBEHTf9OpwRBQcQb2fxcBAAAAAAAAbHESdZb58dK0vT9/Vm+q7ALIKACJ
+   eJztzyEOACEMRUHg/ofGExYKgq6YSZ6r+C0FAAAAAACAP2rZAwJaoLr4ZbzN2l4P+vpxd7PrZvfp9hdF/83eKc3qIVEBPw==
   </data>
  </layer>
+ <objectgroup id="2" name="player">
+  <object id="1" name="player" gid="1025" x="294.206" y="546.186" width="16" height="16"/>
+ </objectgroup>
 </map>

@@ -29,21 +29,38 @@ fn main() {
 
         d.clear_background(Color::GRAY);
 
+        // draw map
         for layer in map.layers() {
             if let Some(layer) = layer.as_tile_layer() {
                 for y in 0..map.height as i32 {
                     for x in 0..map.width as i32 {
                         if let Some(tile) = layer.get_tile(x, y) {
                             let texture = &textures[tile.tileset_index()];
+                            let tileset = tile.get_tileset();
 
-                            let px = x * map.tile_height as i32;
-                            let py = y * map.tile_width as i32;
+                            let id = tile.id();
 
-                            d.draw_texture(texture, px, py, Color::WHITE);
+                            let column = id % tileset.columns;
+                            let row = id / tileset.columns;
+
+                            let source = Rectangle::new(
+                                (column * tileset.tile_width) as f32,
+                                (row * tileset.tile_height) as f32,
+                                tileset.tile_width as f32,
+                                tileset.tile_height as f32,
+                            );
+
+                            let position = Vector2::new(
+                                x as f32 * map.tile_width as f32,
+                                y as f32 * map.tile_height as f32,
+                            );
+
+                            d.draw_texture_rec(texture, source, position, Color::WHITE);
                         }
                     }
                 }
             }
         }
+        // end draw
     }
 }
