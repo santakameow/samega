@@ -7,6 +7,7 @@ const SCREEN_HEIGHT: i32 = 640;
 fn main() {
     let (mut rl, thread) = sola_raylib::init()
         .size(SCREEN_WIDTH, SCREEN_HEIGHT)
+        .highdpi()
         .title("hello, world")
         .build();
 
